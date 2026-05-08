@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zoran Cvijic | Software Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-cyan: #00f3ff;
+            --neon-purple: #bc13fe;
+        }
+
+        body {
+            background-color: #050505;
+            color: #e0e0e0;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        .heading-font { font-family: 'Orbitron', sans-serif; }
+
+        .neon-text {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.7), 0 0 20px rgba(0, 243, 255, 0.3);
+        }
+
+        .neon-border {
+            border: 1px solid var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glass-card:hover {
+            border-color: var(--neon-purple);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(188, 19, 254, 0.15);
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .timeline-dot {
+            width: 12px;
+            height: 12px;
+            background: var(--neon-cyan);
+            box-shadow: 0 0 10px var(--neon-cyan);
+            border-radius: 50%;
+            position: absolute;
+            left: -6px;
+            top: 8px;
+        }
+
+        .glow-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(0, 243, 255, 0.05) 0%, transparent 40%),
+                        radial-gradient(circle at 80% 70%, rgba(188, 19, 254, 0.05) 0%, transparent 40%);
+            z-index: -1;
+        }
+        
+        .nav-item.active {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        /* Improved Mobile Menu Transition */
+        #mobile-menu {
+            transition: all 0.3s ease-in-out;
+            transform: translateY(-20px);
+        }
+        #mobile-menu.active {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+
+<body class="leading-relaxed">
+
+    <div class="glow-bg"></div>
+
+    <nav class="fixed w-full z-[200] px-6 py-4 flex justify-between items-center backdrop-blur-xl border-b border-white/5">
+        <div class="heading-font text-xl font-bold neon-text">ZC<span class="text-white">.</span></div>
+        
+        <div class="hidden lg:flex gap-8 text-[10px] uppercase tracking-[0.2em] font-semibold">
+            <a href="#home" class="nav-item hover:text-[var(--neon-cyan)] transition">Home</a>
+            <a href="#about" class="nav-item hover:text-[var(--neon-cyan)] transition">About</a>
+            <a href="#experience" class="nav-item hover:text-[var(--neon-cyan)] transition">Experience</a>
+            <a href="#skills" class="nav-item hover:text-[var(--neon-cyan)] transition">Skills</a>
+            <a href="#projects" class="nav-item hover:text-[var(--neon-cyan)] transition">Projects</a>
+            <a href="#contact" class="nav-item hover:text-[var(--neon-cyan)] transition text-[var(--neon-purple)]">Contact</a>
+        </div>
+
+        <button id="menu-toggle" class="lg:hidden text-white text-xl z-[210] relative focus:outline-none p-2">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <div id="mobile-menu" class="fixed inset-0 bg-black/95 flex flex-col items-center justify-center gap-10 text-base uppercase tracking-widest font-bold opacity-0 pointer-events-none z-[150] pt-20">
+            <a href="#home" class="mobile-link hover:text-[var(--neon-cyan)] transition-colors">Home</a>
+            <a href="#about" class="mobile-link hover:text-[var(--neon-cyan)] transition-colors">About</a>
+            <a href="#experience" class="mobile-link hover:text-[var(--neon-cyan)] transition-colors">Experience</a>
+            <a href="#skills" class="mobile-link hover:text-[var(--neon-cyan)] transition-colors">Skills</a>
+            <a href="#projects" class="mobile-link hover:text-[var(--neon-cyan)] transition-colors">Projects</a>
+            <a href="#contact" class="mobile-link text-[var(--neon-purple)] transition-colors">Contact</a>
+        </div>
+    </nav>
+
+    <section id="home" class="min-h-screen flex flex-col justify-center items-center text-center px-4">
+        <h1 class="heading-font text-5xl md:text-8xl font-bold mb-4 tracking-tighter italic">
+            Zoran <span class="neon-text">Cvijic</span>
+        </h1>
+        <p class="text-gray-400 font-mono text-sm tracking-[0.3em] mb-12 uppercase">
+            Professional Bachelor of Information Technology
+        </p>
+        <div class="flex flex-col md:flex-row gap-6">
+            <a href="#about" class="neon-border px-10 py-4 rounded-full hover:bg-[var(--neon-cyan)] hover:text-black transition-all duration-500 font-bold uppercase text-xs tracking-widest">
+                About Me
+            </a>
+            <div class="text-xs uppercase tracking-widest flex items-center justify-center text-[var(--neon-purple)] animate-pulse">
+                <i class="fas fa-circle text-[8px] mr-2"></i> Software Engineer @ Aptiv
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-32 px-6 max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+            <div class="relative group">
+                <div class="absolute -inset-2 bg-gradient-to-r from-[var(--neon-cyan)] to-[var(--neon-purple)] rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-500"></div>
+                <img src="public/images/a.png" alt="Zoran Cvijic" class="relative rounded-2xl saturate-[0.8] brightness-75 hover:saturate-100 hover:brightness-100 transition duration-700 border border-white/10 w-full object-cover">
+            </div>
+            <div>
+                <h3 class="heading-font text-3xl mb-8 text-[var(--neon-cyan)]">/ The Developer</h3>
+                <p class="text-gray-300 text-lg mb-6">Hi! I'm Zoran Cvijic, an IT professional with a passion for crafting elegant and efficient web solutions. I specialize in modern technologies, with a particular focus on <strong>Laravel & PHP</strong>.</p>
+                <p class="text-gray-400 mb-8 leading-relaxed">My expertise spans both frontend and backend development, enabling me to create seamless and interactive user experiences. I thrive on solving complex challenges, from automating data syncs to leading architectural migrations that improve team efficiency.</p>
+                <a href="#contact" class="inline-block bg-[var(--neon-purple)] text-white px-8 py-3 rounded-lg font-bold uppercase text-xs tracking-widest hover:shadow-[0_0_20px_rgba(188,19,254,0.5)] transition">Let's Connect</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="py-32 px-6 bg-white/[0.02]">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-20">
+                <div>
+                    <h3 class="heading-font text-2xl mb-12 flex items-center gap-4"><i class="fas fa-briefcase text-[var(--neon-cyan)]"></i> Experience</h3>
+                    <div class="border-l border-white/10 ml-2 space-y-12">
+                        <div class="relative pl-8">
+                            <div class="timeline-dot"></div>
+                            <span class="text-xs font-mono text-[var(--neon-cyan)] uppercase tracking-widest">Feb 2025 — Present</span>
+                            <h4 class="text-xl font-bold mt-1">Software Engineer</h4>
+                            <p class="text-[var(--neon-purple)] font-semibold mb-4">Aptiv</p>
+                            <ul class="text-gray-400 text-sm list-disc list-outside space-y-2 ml-4">
+                                <li>Led migration from core PHP to <strong>Laravel</strong>, improving maintainability and team efficiency.</li>
+                                <li>Automated data syncing between internal and external systems for real-time updates.</li>
+                                <li>Developed full-stack web applications using Laravel, MySQL, JavaScript, and Bootstrap.</li>
+                                <li>Introduced modern development best practices and streamlined workflows.</li>
+                            </ul>
+                        </div>
+                        <div class="relative pl-8">
+                            <div class="timeline-dot" style="background:gray; box-shadow:none;"></div>
+                            <span class="text-xs font-mono text-gray-500 uppercase tracking-widest">Jan 2024 — Oct 2024</span>
+                            <h4 class="text-xl font-bold mt-1">Full Stack Developer Intern</h4>
+                            <p class="text-gray-500 font-semibold mb-4">Aptiv</p>
+                            <p class="text-gray-400 text-sm italic">Integrated project management software via Swagger (OpenAPI) and maintained legacy systems.</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="heading-font text-2xl mb-12 flex items-center gap-4"><i class="fas fa-graduation-cap text-[var(--neon-purple)]"></i> Education</h3>
+                    <div class="border-l border-white/10 ml-2 space-y-12">
+                        <div class="relative pl-8">
+                            <div class="timeline-dot" style="background:var(--neon-purple); box-shadow:0 0 10px var(--neon-purple);"></div>
+                            <span class="text-xs font-mono text-gray-500">Graduated 2023</span>
+                            <h4 class="text-xl font-bold mt-1">Professional Engineer in IT</h4>
+                            <p class="text-gray-400 text-sm">Higher Technical School, Novi Sad</p>
+                        </div>
+                        <div class="relative pl-8">
+                            <div class="timeline-dot" style="background:gray; box-shadow:none;"></div>
+                            <span class="text-xs font-mono text-gray-500">Graduated 2020</span>
+                            <h4 class="text-xl font-bold mt-1">Computer Technician</h4>
+                            <p class="text-gray-400 text-sm">Technical school "Nikola Tesla" Šid</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-32 px-6 max-w-6xl mx-auto">
+        <h3 class="heading-font text-3xl mb-16 text-center">Technical <span class="neon-text">Arsenal</span></h3>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="glass-card p-8 rounded-2xl border-t-2 border-t-[var(--neon-cyan)]">
+                <i class="fas fa-layer-group text-3xl mb-6 text-[var(--neon-cyan)]"></i>
+                <h4 class="heading-font text-lg mb-6">Frontend</h4>
+                <div class="flex flex-wrap gap-2 text-xs font-mono">
+                    <span class="bg-white/5 px-3 py-1 rounded">HTML5</span>
+                    <span class="bg-white/5 px-3 py-1 rounded">CSS3</span>
+                    <span class="bg-white/5 px-3 py-1 rounded">JavaScript</span>
+                    <span class="bg-white/5 px-3 py-1 rounded">React</span>
+                    <span class="bg-white/5 px-3 py-1 rounded">jQuery</span>
+                    <span class="bg-white/5 px-3 py-1 rounded">Bootstrap</span>
+                </div>
+            </div>
+            <div class="glass-card p-8 rounded-2xl border-t-2 border-t-[var(--neon-purple)]">
+                <i class="fas fa-server text-3xl mb-6 text-[var(--neon-purple)]"></i>
+                <h4 class="heading-font text-lg mb-6">Backend</h4>
+                <div class="flex flex-wrap gap-2 text-xs font-mono">
+                    <span class="bg-white/5 px-3 py-1 rounded">Laravel</span>
+                    <span class="bg-white/5 px-3 py-1 rounded">PHP</span>
+                    <span class="bg-white/5 px-3 py-1 rounded">MySQL</span>
+                    <span class="bg-white/5 px-3 py-1 rounded">REST APIs</span>
+                </div>
+            </div>
+            <div class="glass-card p-8 rounded-2xl border-t-2 border-t-yellow-500">
+                <i class="fas fa-tools text-3xl mb-6 text-yellow-500"></i>
+                <h4 class="heading-font text-lg mb-6">Tools & More</h4>
+                <div class="flex flex-wrap gap-2 text-xs font-mono">
+                    <span class="bg-white/5 px-3 py-1 rounded">Git</span>
+                    <span class="bg-white/5 px-3 py-1 rounded">Docker</span>
+                    <span class="bg-white/5 px-3 py-1 rounded">Swagger</span>
+                    <span class="bg-white/5 px-3 py-1 rounded">Apache</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-32 px-6 max-w-6xl mx-auto">
+        <h3 class="heading-font text-3xl mb-16 flex items-center gap-4"><span class="text-[var(--neon-cyan)]">/</span> Featured Projects</h3>
+        <div class="space-y-32">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="video-container shadow-2xl">
+                    <iframe src="https://www.youtube.com/embed/K6wfZpwQkQA" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <div>
+                    <h4 class="heading-font text-2xl mb-4 text-[var(--neon-cyan)]">FriendFlow</h4>
+                    <p class="text-gray-300 mb-6">A modern social network platform that connects people, enabling real-time chat, photo sharing, and active discussion through interactive comments.</p>
+                    <div class="space-y-4 mb-8">
+                        <div class="text-sm"><span class="text-[var(--neon-purple)] font-bold">Frontend:</span> JS, jQuery, Bootstrap</div>
+                        <div class="text-sm"><span class="text-[var(--neon-purple)] font-bold">Backend:</span> PHP, MySQL</div>
+                    </div>
+                    <div class="flex gap-4">
+                        <span class="text-[10px] bg-white/5 px-3 py-1 rounded-full uppercase tracking-widest border border-white/10">WebSockets</span>
+                        <span class="text-[10px] bg-white/5 px-3 py-1 rounded-full uppercase tracking-widest border border-white/10">JWT</span>
+                    </div>
+                </div>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="lg:order-2 video-container shadow-2xl">
+                    <iframe src="https://www.youtube.com/embed/96pI_-j0Iss" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <div class="lg:order-1 text-right lg:text-left">
+                    <h4 class="heading-font text-2xl mb-4 text-[var(--neon-purple)]">Mini-Igre</h4>
+                    <p class="text-gray-300 mb-6">An interactive gaming platform where users can play, customize accounts, and engage with the community via a built-in forum.</p>
+                    <div class="text-sm"><span class="text-[var(--neon-cyan)] font-bold">Tech:</span> HTML5, CSS3, JS, PHP, MySQL</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-32 px-6 text-center">
+        <div class="max-w-3xl mx-auto glass-card p-16 rounded-[3rem] border-t-4 border-t-[var(--neon-cyan)]">
+            <h3 class="heading-font text-4xl mb-6">Let's <span class="neon-text">Connect</span></h3>
+            <div class="flex flex-col items-center gap-6">
+                <a href="mailto:cvijiczoran4@gmail.com" class="text-xl font-bold hover:text-[var(--neon-cyan)] transition">cvijiczoran4@gmail.com</a>
+                <div class="flex gap-8 text-3xl mt-4">
+                    <a href="https://linkedin.com/in/zoran-cvijic" target="_blank" class="hover:text-[var(--neon-cyan)] transition"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://github.com/CvijicZ" target="_blank" class="hover:text-[var(--neon-cyan)] transition"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center text-[10px] text-gray-600 uppercase tracking-[0.5em]">
+        &copy; 2026 Zoran Cvijic // Built with Passion & Code
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        const icon = menuToggle.querySelector('i');
+
+        function toggleMenu() {
+            const isOpening = !mobileMenu.classList.contains('active');
+            if (isOpening) {
+                mobileMenu.classList.add('active');
+                icon.classList.replace('fa-bars', 'fa-times');
+                document.body.style.overflow = 'hidden';
+            } else {
+                mobileMenu.classList.remove('active');
+                icon.classList.replace('fa-times', 'fa-bars');
+                document.body.style.overflow = '';
+            }
+        }
+
+        menuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleMenu();
+        });
+
+        // Close on link click
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if(mobileMenu.classList.contains('active')) toggleMenu();
+            });
+        });
+        
+        // Close on click outside (on the overlay)
+        mobileMenu.addEventListener('click', (e) => {
+            if (e.target === mobileMenu) toggleMenu();
+        });
+
+        // Scroll listener for active state
+        const sections = document.querySelectorAll('section');
+        const navItems = document.querySelectorAll('.nav-item');
+
+        window.addEventListener('scroll', () => {
+            let current = "";
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (window.pageYOffset >= sectionTop - 300) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === `#${current}`) item.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
